@@ -3,11 +3,11 @@
 <meta name="robots" content="noindex,nofollow"><title>ECR 串接說明與異常排除</title>
 <style>
 :root{color-scheme:light;--b:#1766bd;--bg:#f4f8fc;--ink:#1f2d3d;--mut:#56677a;--line:#d8e4f0;--soft:#e6f0fb;--warn:#8a3b12;--warnb:#fdf0e6}
-*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
 a{color:var(--b);text-underline-offset:3px}:focus-visible{outline:3px solid #f0a92e;outline-offset:2px}
 header{background:var(--b);color:#fff;padding:24px 0}.w{max-width:1120px;margin:auto;padding:0 20px}h1{margin:0;font-size:26px;line-height:1.35}header p{margin:4px 0 0;max-width:44em}
 .lay{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
-nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:28px 0;font-size:15px}nav b{display:block;margin-bottom:6px}nav a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--line);color:var(--ink);text-decoration:none}nav a:hover{border-color:var(--b);color:var(--b)}
+nav{position:sticky;top:78px;max-height:calc(100vh - 78px);overflow:auto;padding:28px 0;font-size:15px}nav b{display:block;margin-bottom:6px}nav a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--line);color:var(--ink);text-decoration:none}nav a:hover{border-color:var(--b);color:var(--b)}
 main{padding:28px 0 60px;min-width:0}section{margin-bottom:44px}h2{font-size:22px;line-height:1.4;margin:0 0 10px}h3{font-size:17px;margin:26px 0 6px}p{margin:0 0 12px;max-width:46em}ul,ol{margin:0 0 14px;padding-left:1.5em;max-width:46em}li{margin:3px 0}
 .tb{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:0 0 16px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 14px;border-bottom:1px solid var(--line)}tr:last-child>*{border-bottom:0}thead th{background:var(--soft);white-space:nowrap}tbody th{white-space:nowrap}
 code,pre{font-family:Consolas,"Cascadia Mono",Menlo,"Noto Sans Mono CJK TC",monospace}code{background:#e9eff6;border-radius:4px;padding:1px 5px;font-size:.92em}
@@ -16,14 +16,17 @@ pre{background:#17263a;color:#e8eff8;border-radius:8px;padding:14px 16px;overflo
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:0 0 16px}.flow div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:82px}.flow small{display:block;color:var(--mut);font-size:14px;line-height:1.5}.flow span{color:var(--mut);font-size:14px;text-align:center;line-height:1.4}
 details{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0 0 10px}summary{cursor:pointer;padding:12px 16px;font-weight:700}summary small{display:block;font-weight:400;color:var(--mut);font-size:14px}details[open]>summary{border-bottom:1px solid var(--line)}details>div{padding:14px 16px 4px}
 details h4{font-size:15px;margin:0 0 4px}.src{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
-@media(max-width:820px){.w{padding:0 16px}.lay{display:block}nav{position:static;max-height:none;padding:18px 0 0}nav a{display:inline-block;border:1px solid #a9bbce;border-radius:16px;padding:4px 12px;margin:0 4px 8px 0;background:#fff}.flow{grid-template-columns:1fr}.flow div{min-height:0}h1{font-size:23px}tbody th{white-space:normal}}
-@media print{nav{display:none}.lay{display:block}pre{white-space:pre-wrap;background:#fff;color:#000;border:1px solid #999}}
-</style></head><body>
+body[data-k=t] .a,body[data-k=a] .t{display:none!important}
+.sw{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.sw .w{display:flex;gap:10px;padding-block:12px}.sw button{font:inherit;flex:0 1 300px;text-align:left;border:1px solid #a9bbce;border-radius:8px;background:#fff;color:var(--ink);padding:8px 16px;cursor:pointer;line-height:1.4}.sw b{display:block;font-size:17px}.sw small{font-size:14px;color:var(--mut)}.sw [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}.sw [aria-pressed=true] small{color:#fff}
+@media(max-width:820px){.w{padding:0 16px}.lay{display:block}nav{position:static;max-height:none;padding:18px 0 0}nav a{display:inline-block;border:1px solid #a9bbce;border-radius:16px;padding:4px 12px;margin:0 4px 8px 0;background:#fff}.flow{grid-template-columns:1fr}.flow div{min-height:0}.sw button{flex:1;padding:6px 12px}.sw b{font-size:16px}.sw small{font-size:13px}h1{font-size:23px}tbody th{white-space:normal}}
+@media print{nav,.sw{display:none}.lay{display:block}pre{white-space:pre-wrap;background:#fff;color:#000;border:1px solid #999}}
+</style></head><body data-k="t">
 <header><div class="w"><h1>ECR 串接說明與異常排除</h1><p>給 POS 廠商與維運人員：收銀機如何連接刷卡機，以及連線或交易異常時怎麼查。</p></div></header>
-<div class="w lay"><nav aria-label="本頁內容"><b>本頁內容</b><a href="#find">先看畫面訊息</a><a href="#pick">選擇串接方式</a><a href="#rs232">傳統卡機：RS232</a><a href="#json">A 系列：JSON</a><a href="#code">回應碼</a><a href="#timeout">逾時與重複扣款</a><a href="#trouble">異常排除</a></nav>
+<div class="sw"><div class="w" role="group" aria-label="選擇機型"><button data-k="t" aria-pressed="true"><b>傳統卡機</b><small>S 系列，例如 S80</small></button><button data-k="a" aria-pressed="false"><b>Android 卡機</b><small>A 系列，例如 A920</small></button></div></div>
+<div class="w lay"><nav aria-label="本頁內容"><b>本頁內容</b><a href="#find">先看狀況，找處理方式</a><a href="#pick">串接方式</a><a class="t" href="#rs232">RS232 與中介程式</a><a class="a" href="#json">JSON 格式</a><a class="a" href="#base">底座 RS232</a><a href="#code">回應碼</a><a href="#timeout">逾時與重複扣款</a><a class="t" href="#trouble">LOG 與異常排除</a></nav>
 <main>
-<section id="find"><h2>先看畫面訊息，找對應的處理方式</h2>
-<div class="tb"><table><thead><tr><th>看到的狀況</th><th>代表什麼</th><th>處理方式</th></tr></thead><tbody>
+<section id="find"><h2>先看狀況，找處理方式</h2>
+<div class="tb t"><table><thead><tr><th>看到的狀況</th><th>代表什麼</th><th>處理方式</th></tr></thead><tbody>
 <tr><th>刷卡機沒有任何反應</th><td>電文沒有送到刷卡機</td><td><a href="#t1">檢查電源、線材與連接埠</a></td></tr>
 <tr><th>交易電文格式錯誤</th><td>收到的第一碼不是 STX（0x02）</td><td><a href="#t2">檢查傳輸參數與電文長度配對</a></td></tr>
 <tr><th>交易電文長度錯誤</th><td>電文長度不正確</td><td><a href="#t3">檢查 in.dat 內容</a></td></tr>
@@ -31,20 +34,16 @@ details h4{font-size:15px;margin:0 0 4px}.src{color:var(--mut);font-size:14px;bo
 <tr><th>開啟 RS232 埠錯誤</th><td>Com Port 設定不對或沒有接線</td><td><a href="#t4">檢查 CS_ecr.dat</a></td></tr>
 <tr><th>等待逾時</th><td>時間內沒有收到交易結果</td><td><a href="#timeout">先確認交易狀態，不要直接重刷</a></td></tr>
 <tr><th>POS 與刷卡機金額不同</th><td>前一筆被 POS 中斷，刷卡機仍在等前一筆</td><td><a href="#t6">檢查強制中斷交易功能</a></td></tr>
-<tr><th>A 系列連不上或沒回應</th><td>IP、Port 或 JSON 內容不對</td><td><a href="#t7">檢查連線與 JSON</a></td></tr>
-</tbody></table></div></section>
+</tbody></table></div><div class="tb a"><table><thead><tr><th>狀況</th><th>可能原因</th><th>檢查</th></tr></thead><tbody><tr><th>連不上刷卡機</th><td>IP、Port 錯誤，或被防火牆擋住</td><td>確認在同一網段，並核對刷卡機的 IP 與 Port</td></tr><tr><th>送出後沒有回應</th><td>JSON 格式錯誤，或不支援該 TransType</td><td>驗證 JSON，核對交易類型代碼</td></tr><tr><th>回應少了欄位</th><td>雙方規格版本不同</td><td>核對規格書版本</td></tr><tr><th>交易成功，POS 卻顯示失敗</th><td>結果回傳途中斷線</td><td><a href="#timeout">查詢末筆交易</a>，並檢查網路穩定度</td></tr><tr><th>取消失敗</th><td>原交易不存在，或已經取消過</td><td>核對原交易單號與狀態</td></tr><tr><th>金額不對</th><td>沒有補足 12 位</td><td><code>000000001000</code> 是 10 元</td></tr></tbody></table></div></section>
 
-<section id="pick"><h2>選擇串接方式</h2>
-<div class="flow"><div><strong>POS 收銀機</strong><small>發起交易、接收結果</small></div><span>TCP／RS232<br>Bluetooth →</span><div><strong>刷卡機</strong><small>處理刷卡與授權</small></div><span>→</span><div><strong>收單行主機</strong><small>授權交易</small></div></div>
-<p>POS 不直接連銀行，只負責把交易送到刷卡機，再接收結果。資料格式依機型而定：</p>
-<div class="tb"><table><thead><tr><th>機型</th><th>資料格式</th><th>適合</th></tr></thead><tbody>
-<tr><th>A 系列（Android）</th><td>JSON</td><td>新的串接，建議優先採用</td></tr><tr><th>傳統卡機（S 系列）</th><td>固定長度 400 bytes</td><td>欄位較完整，支援紅利、分期、DCC 等回應</td></tr><tr><th>傳統卡機（S 系列）</th><td>固定長度 144 bytes</td><td>早期規格，新客戶不建議採用</td></tr></tbody></table></div>
-<h3>連線介面</h3>
-<div class="tb"><table><thead><tr><th>介面</th><th>使用情境</th><th>Port</th><th>資料格式</th></tr></thead><tbody>
-<tr><th>TCP（Wi-Fi）</th><td>POS 與刷卡機在同一網段</td><td>預設 8000，依客戶設定</td><td>JSON</td></tr><tr><th>RS232（底座）</th><td>POS 透過底座的串列埠連接</td><td>COM Port</td><td>固定長度 144／400 bytes</td></tr><tr><th>Bluetooth</th><td>行動 POS</td><td>不適用</td><td>JSON</td></tr><tr><th>Cross App</th><td>同一台機器上的 App 互相呼叫</td><td>不適用</td><td>JSON（Bundle）</td></tr></tbody></table></div>
+<section id="pick"><h2>串接方式</h2>
+<div class="flow"><div><strong>POS 收銀機</strong><small>發起交易、接收結果</small></div><span><span class="t">RS232 →</span><span class="a">TCP／Bluetooth<br>／底座 →</span></span><div><strong>刷卡機</strong><small>處理刷卡與授權</small></div><span>→</span><div><strong>收單行主機</strong><small>授權交易</small></div></div>
+<p>POS 不直接連銀行，只負責把交易送到刷卡機，再接收結果。</p>
+<div class="t"><p>傳統卡機用 RS232 連接，資料是固定長度。</p><div class="tb"><table><thead><tr><th>規格</th><th>說明</th></tr></thead><tbody><tr><th>400 bytes（建議）</th><td>標準公版，欄位較完整，支援紅利、分期、DCC 等回應</td></tr><tr><th>144 bytes</th><td>早期規格，新客戶不建議採用</td></tr></tbody></table></div></div>
+<div class="a"><p>Android 卡機以 JSON 為主，新的串接建議優先採用。</p><div class="tb"><table><thead><tr><th>介面</th><th>使用情境</th><th>Port</th><th>資料格式</th></tr></thead><tbody><tr><th>TCP（Wi-Fi）</th><td>POS 與刷卡機在同一網段</td><td>預設 8000，依客戶設定</td><td>JSON</td></tr><tr><th>Bluetooth</th><td>行動 POS</td><td>不適用</td><td>JSON</td></tr><tr><th>Cross App</th><td>同一台機器上的 App 互相呼叫</td><td>不適用</td><td>JSON（Bundle）</td></tr><tr><th>RS232（底座）</th><td>POS 透過底座的串列埠連接</td><td>COM Port</td><td><a href="#base">固定長度 144／400 bytes</a></td></tr></tbody></table></div></div>
 <div class="note"><p><strong>欄位以正式規格書為準。</strong>各銀行的欄位、代碼和 Port 可能不同，本頁範例僅供理解流程。</p></div></section>
 
-<section id="rs232"><h2>傳統卡機：RS232 串接</h2>
+<section id="rs232" class="t"><h2>RS232 與中介程式</h2>
 <h3>電文格式</h3><pre>&lt;STX 0x02&gt; + [DATA] + &lt;ETX 0x03&gt; + &lt;LRC&gt;</pre>
 <div class="tb"><table><thead><tr><th>開發方式</th><th>POS 要做的事</th><th>電文長度</th></tr></thead><tbody><tr><th>使用中介程式（建議）</th><td>只處理 <code>[DATA]</code></td><td>由中介程式組成完整電文</td></tr><tr><th>自行串接</th><td>組成完整電文，包含 STX、DATA、ETX、LRC</td><td>144 規格共 147 bytes<br>400 規格共 403 bytes</td></tr></tbody></table></div>
 <p>自行串接時請一併記錄 LOG，格式可參考中介程式的紀錄檔，發生異常時才查得到原因。</p>
@@ -58,7 +57,7 @@ details h4{font-size:15px;margin:0 0 4px}.src{color:var(--mut);font-size:14px;bo
 <details><summary>怎麼看中介程式的版本<small>看 LOG 的程式版本行，日期就是版本</small></summary><div><pre>舊版  ****** ECR_CS 20170427 ******
 新版  ****** CS_ECR 20190925 ******</pre></div></details></section>
 
-<section id="json"><h2>A 系列：JSON 串接</h2><p>POS 主動連線到刷卡機、送出 JSON，等交易完成後接收 JSON 結果。連線要保持或每筆斷開，依客戶規格。</p>
+<section id="json" class="a"><h2>JSON 格式</h2><p>POS 主動連線到刷卡機、送出 JSON，等交易完成後接收 JSON 結果。連線要保持或每筆斷開，依客戶規格。</p>
 <h3>銷售請求</h3><pre>{
   "TransType": "11",
   "TransAmount": "000000001000",
@@ -74,19 +73,21 @@ details h4{font-size:15px;margin:0 0 4px}.src{color:var(--mut);font-size:14px;bo
   "Reference_Number": "000000123456"
 }</pre>
 <h3>各交易的必填欄位</h3><div class="tb"><table><thead><tr><th>欄位</th><th>銷售</th><th>取消</th><th>退貨</th><th>說明</th></tr></thead><tbody><tr><th>TransType</th><td>必填</td><td>必填</td><td>必填</td><td>交易類型代碼</td></tr><tr><th>TransAmount</th><td>必填</td><td>－</td><td>必填</td><td>12 位，右靠左補零</td></tr><tr><th>Invoice_Number</th><td>－</td><td>必填</td><td>－</td><td>原交易單號</td></tr><tr><th>Reference_Number</th><td>－</td><td>必填</td><td>－</td><td>原交易參考號，部分客戶使用</td></tr><tr><th>ECR_Indicator</th><td>必填</td><td>必填</td><td>必填</td><td>指示來源</td></tr></tbody></table></div>
-<h3>交易類型</h3><div class="tb"><table><thead><tr><th>代碼</th><th>交易</th></tr></thead><tbody><tr><th>01、11</th><td>銷售。使用哪一個代碼依介面與規格而定</td></tr><tr><th>30</th><td>取消</td></tr></tbody></table></div><p>取消交易時，刷卡機會先確認原交易存在、而且還沒取消過，才會送往主機。</p></section>
+<h3>交易類型</h3><div class="tb"><table><thead><tr><th>代碼</th><th>交易</th></tr></thead><tbody><tr><th>11</th><td>銷售（TCP／Wi-Fi）</td></tr><tr><th>30</th><td>取消</td></tr></tbody></table></div><p>取消交易時，刷卡機會先確認原交易存在、而且還沒取消過，才會送往主機。</p></section>
 
-<section id="code"><h2>回應碼</h2><p>兩種串接方式的 <code>0001</code> 和 <code>0002</code> 意義不同，請依使用的方式查對應的表。</p>
-<h3>傳統卡機與中介程式</h3><div class="tb"><table><thead><tr><th>回應碼</th><th>意義</th><th>POS 處理方式</th></tr></thead><tbody><tr><th>0000</th><td>成功</td><td>正常完成</td></tr><tr><th>0001</th><td>交易失敗：操作異常、按取消鍵、授權通訊異常，或主機拒絕</td><td>看 <code>ECR_Error_Code</code> 取得詳細原因</td></tr><tr><th>0002</th><td>CALL BANK</td><td>依刷卡機指示聯絡銀行</td></tr><tr><th>0003</th><td>中介程式等待逾時</td><td><a href="#timeout">先確認交易狀態</a></td></tr></tbody></table></div>
-<h3>A 系列 JSON</h3><div class="tb"><table><thead><tr><th>回應碼</th><th>意義</th><th>POS 處理方式</th></tr></thead><tbody><tr><th>0000</th><td>成功</td><td>正常完成</td></tr><tr><th>0001</th><td>使用者取消</td><td>顯示取消訊息</td></tr><tr><th>0002</th><td>交易逾時</td><td>查詢末筆交易，確認沒有成功再重新發起</td></tr></tbody></table></div>
-<h3>中介程式常見錯誤</h3><div class="tb"><table><thead><tr><th>錯誤碼</th><th>訊息</th></tr></thead><tbody><tr><th>6</th><td>開啟 RS232 埠錯誤</td></tr><tr><th>11</th><td>解析接收的資料錯誤</td></tr><tr><th>14</th><td>等待逾時</td></tr><tr><th>16</th><td>超過傳送的錯誤次數</td></tr><tr><th>17</th><td>超過接收的錯誤次數</td></tr></tbody></table></div><p>完整清單請看 <code>CS_ErrorCode.dat</code>。</p></section>
+<section id="base" class="a"><h2>底座 RS232</h2><p>POS 接在底座的串列埠時，和 TCP 有三個地方不同：</p><div class="tb"><table><thead><tr><th>項目</th><th>TCP（Wi-Fi）</th><th>底座 RS232</th></tr></thead><tbody><tr><th>銷售代碼</th><td>11</td><td>01</td></tr><tr><th>資料格式</th><td>JSON</td><td>固定長度 144／400 bytes</td></tr><tr><th>連線</th><td>保持連線或每筆斷開，依客戶規格</td><td>持續連線</td></tr></tbody></table></div></section>
+
+<section id="code"><h2>回應碼</h2><p><code>0001</code> 和 <code>0002</code> 在傳統卡機與 Android 卡機的意義不同，請確認上方選的機型正確。</p>
+<div class="t"><div class="tb"><table><thead><tr><th>回應碼</th><th>意義</th><th>POS 處理方式</th></tr></thead><tbody><tr><th>0000</th><td>成功</td><td>正常完成</td></tr><tr><th>0001</th><td>交易失敗：操作異常、按取消鍵、授權通訊異常，或主機拒絕</td><td>看 <code>ECR_Error_Code</code> 取得詳細原因</td></tr><tr><th>0002</th><td>CALL BANK</td><td>依刷卡機指示聯絡銀行</td></tr><tr><th>0003</th><td>中介程式等待逾時</td><td><a href="#timeout">先確認交易狀態</a></td></tr></tbody></table></div>
+</div><div class="tb a"><table><thead><tr><th>回應碼</th><th>意義</th><th>POS 處理方式</th></tr></thead><tbody><tr><th>0000</th><td>成功</td><td>正常完成</td></tr><tr><th>0001</th><td>使用者取消</td><td>顯示取消訊息</td></tr><tr><th>0002</th><td>交易逾時</td><td>查詢末筆交易，確認沒有成功再重新發起</td></tr></tbody></table></div>
+<div class="t"><h3>中介程式常見錯誤</h3><div class="tb"><table><thead><tr><th>錯誤碼</th><th>訊息</th></tr></thead><tbody><tr><th>6</th><td>開啟 RS232 埠錯誤</td></tr><tr><th>11</th><td>解析接收的資料錯誤</td></tr><tr><th>14</th><td>等待逾時</td></tr><tr><th>16</th><td>超過傳送的錯誤次數</td></tr><tr><th>17</th><td>超過接收的錯誤次數</td></tr></tbody></table></div><p>完整清單請看 <code>CS_ErrorCode.dat</code>。</p></div></section>
 
 <section id="timeout"><h2>逾時與重複扣款</h2>
 <div class="note"><p><strong>逾時不代表交易失敗。</strong>銀行可能已經授權成功，只是結果沒有送回 POS。請先查詢末筆交易，確認沒有成功再重刷。</p></div>
-<h3>常見的逾時原因</h3><ul><li>刷卡機等主機回應時會重試 3 次，最長約 90 秒，超過中介程式預設的 60 秒。</li><li>刷卡機收到交易後斷電，或操作時間太久。</li><li>刷卡機回傳的電文異常，中介程式一直等到逾時。</li></ul>
-<h3>POS 端建議</h3><div class="tb"><table><thead><tr><th>項目</th><th>建議做法</th></tr></thead><tbody><tr><th>等待時間</th><td>90～120 秒，要包含持卡人操作的時間</td></tr><tr><th>逾時後</th><td>查詢末筆交易的結果，避免重複扣款</td></tr><tr><th>防止重送</th><td>用 <code>Invoice_Number</code> 辨識重複交易</td></tr><tr><th>TCP 斷線</th><td>間隔 3～5 秒自動重連</td></tr></tbody></table></div></section>
+<h3 class="t">常見的逾時原因</h3><ul class="t"><li>刷卡機等主機回應時會重試 3 次，最長約 90 秒，超過中介程式預設的 60 秒。</li><li>刷卡機收到交易後斷電，或操作時間太久。</li><li>刷卡機回傳的電文異常，中介程式一直等到逾時。</li></ul>
+<h3>POS 端建議</h3><div class="tb"><table><thead><tr><th>項目</th><th>建議做法</th></tr></thead><tbody><tr><th>等待時間</th><td>90～120 秒，要包含持卡人操作的時間</td></tr><tr><th>逾時後</th><td>查詢末筆交易的結果，避免重複扣款</td></tr><tr class="a"><th>防止重送</th><td>用 <code>Invoice_Number</code> 辨識重複交易</td></tr><tr class="a"><th>TCP 斷線</th><td>間隔 3～5 秒自動重連</td></tr></tbody></table></div></section>
 
-<section id="trouble"><h2>異常排除</h2><p>使用中介程式時，先到 log 資料夾打開當天的紀錄檔，搜尋這些關鍵字：</p>
+<section id="trouble" class="t"><h2>LOG 與異常排除</h2><p>使用中介程式時，先到 log 資料夾打開當天的紀錄檔，搜尋這些關鍵字：</p>
 <div class="tb"><table><thead><tr><th>中介版本</th><th>關鍵字</th></tr></thead><tbody><tr><th>新版</th><td><code>刷卡機操作中止</code> <code>中介程式執行錯誤</code> <code>AllData</code> <code>ErrRec</code></td></tr><tr><th>舊版</th><td><code>刷卡機回應碼</code> <code>中介程式執行錯誤</code> <code>AllData</code> <code>ErrRec</code></td></tr></tbody></table></div>
 <p>以下 LOG 為節錄，過長的內容以 … 省略，交易資料已改為示意值。</p>
 <details id="t1"><summary>中介程式有送出電文，刷卡機沒有反應<small>LOG 重複出現 2 seconds Timeout!，最後是錯誤 16 或 17</small></summary><div><h4>依序檢查</h4><ol><li>刷卡機有接電源，而且停在待機畫面（顯示銀行名稱與「請輸入交易金額」）。</li><li>連接線使用經采提供的 ECR 連接線。</li><li>線接在刷卡機正確的埠。S80 是背面<strong>右邊數來第 2 個</strong>（RS232A）。</li><li>刷卡機的 ECR PORT 已開啟（功能 76 → 2 ECR PORT 設定）。</li><li>POS 端的連接埠正確，並與 <code>CS_ecr.dat</code> 的 Com Port 一致。</li><li>中介程式與刷卡機的規格相同：144 對 144，400 對 400。</li></ol>
@@ -121,11 +122,15 @@ details h4{font-size:15px;margin:0 0 4px}.src{color:var(--mut);font-size:14px;bo
 15:46:07 Receive Message [002]: &lt;Ack&gt;&lt;Ack&gt;
 15:47:11 Send Message    [400]: 11 … <b>000000020100</b> …     ← POS 送出 201 元
 15:47:16 Receive Message [400]: 11 … <b>000000010100</b> …     ← 刷卡機完成 101 元</pre><h4>解決方式</h4><ul><li>POS 移除或隱藏強制中斷功能，或用密碼控管。</li><li>要取消時，請在<strong>刷卡機按取消鍵</strong>。</li><li>POS 收到結果後，比對送出與回傳的金額是否相同。</li></ul></div></details>
-<details id="t7"><summary>A 系列連不上、沒有回應或結果不對<small>TCP 與 JSON 串接的常見問題</small></summary><div><div class="tb"><table><thead><tr><th>狀況</th><th>可能原因</th><th>檢查</th></tr></thead><tbody><tr><th>連不上刷卡機</th><td>IP、Port 錯誤，或被防火牆擋住</td><td>確認在同一網段，並核對刷卡機的 IP 與 Port</td></tr><tr><th>送出後沒有回應</th><td>JSON 格式錯誤，或不支援該 TransType</td><td>驗證 JSON，核對交易類型代碼</td></tr><tr><th>回應少了欄位</th><td>雙方規格版本不同</td><td>核對規格書版本</td></tr><tr><th>交易成功，POS 卻顯示失敗</th><td>結果回傳途中斷線</td><td><a href="#timeout">查詢末筆交易</a>，並檢查網路穩定度</td></tr><tr><th>取消失敗</th><td>原交易不存在，或已經取消過</td><td>核對原交易單號與狀態</td></tr><tr><th>金額不對</th><td>沒有補足 12 位</td><td><code>000000001000</code> 是 10 元</td></tr></tbody></table></div></div></details></section>
+</section>
 <p class="src">內容整理於 2026-12-29。如與正式規格書不同，以規格書為準。</p>
 </main></div>
 <script>
-function o(){const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=='DETAILS'){e.open=true;e.scrollIntoView()}}
-addEventListener('hashchange',o);o();document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#t"]');if(a&&a.hash==location.hash)o()});
-addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+(()=>{const B=document.body,bs=[...document.querySelectorAll('.sw button')];
+function set(k){B.dataset.k=k;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));document.title='ECR 串接說明與異常排除－'+(k=='a'?'Android 卡機':'傳統卡機')}
+function go(){const e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(!e)return;const h=e.closest('section');if(h.classList.contains('t'))set('t');else if(h.classList.contains('a'))set('a');if(e.tagName=='DETAILS')e.open=true;e.scrollIntoView()}
+bs.forEach(b=>b.onclick=()=>{const cur=[...document.querySelectorAll('main>section')].find(x=>x.getBoundingClientRect().bottom>120);set(b.dataset.k);try{history.replaceState(null,'',location.pathname+(b.dataset.k=='a'?'?type=android':''))}catch(e){};if(cur&&cur.offsetParent&&scrollY>200)cur.scrollIntoView();else scrollTo(0,0)});
+if(/type=android/.test(location.search))set('a');else set('t');addEventListener('hashchange',go);go();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash==location.hash)go()});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true))})();
 </script></body></html>
